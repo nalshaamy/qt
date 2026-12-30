@@ -26,3 +26,4 @@ access_menu_banner_user,flexsys.menu.banner user,model_flexsys_menu_banner,flexs
 access_menu_banner_manager,flexsys.menu.banner manager,model_flexsys_menu_banner,flexsys_digital_menu.group_digital_menu_manager,1,1,1,1
 access_product_tasting_note_user,flexsys.product.tasting.note user,model_flexsys_product_tasting_note,flexsys_digital_menu.group_digital_menu_user,1,1,1,0
 access_product_tasting_note_manager,flexsys.product.tasting.note manager,model_flexsys_product_tasting_note,flexsys_digital_menu.group_digital_menu_manager,1,1,1,1
+access_clear_analytics_manager,clear analytics manager,model_flexsys_menu_clear_analytics,flexsys_digital_menu.group_digital_menu_manager,1,1,1,1
