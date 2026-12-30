@@ -5,6 +5,7 @@
         <html t-att-lang="language or menu.default_language" t-att-dir="'rtl' if (language or menu.default_language) == 'ar' else 'ltr'">
             <head>
                 <meta charset="utf-8"/>
+                <link rel="icon" t-att-href="favicon_url"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
                 <meta name="theme-color" t-att-content="menu.theme_id.primary"/>
                 <meta name="robots" content="index,follow"/>
@@ -12,7 +13,7 @@
                 <link rel="preconnect" href="https://fonts.googleapis.com"/>
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
                 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-                <link rel="stylesheet" href="/flexsys_digital_menu/static/src/public/menu.css?v=19.0.1.0.23"/>
+                <link rel="stylesheet" href="/flexsys_digital_menu/static/src/public/menu.css?v=19.0.1.0.25"/>
                 <style t-out="':root{' + css_variables + '}'"/>
             </head>
             <body class="fsm-body"
@@ -87,7 +88,7 @@
                 <div id="fsm-sheet-content"></div>
             </aside>
 
-            <script defer="defer" src="/flexsys_digital_menu/static/src/public/menu.js?v=19.0.1.0.23"></script>
+            <script defer="defer" src="/flexsys_digital_menu/static/src/public/menu.js?v=19.0.1.0.25"></script>
         </t>
     </template>
 
@@ -112,8 +113,8 @@
                                 <p class="fsm-offer-page-subtitle" t-if="offer['subtitle']"><t t-out="offer['subtitle']"/></p>
                                 <p class="fsm-offer-page-description" t-if="offer['description']"><t t-out="offer['description']"/></p>
                                 <div class="fsm-offer-page-pricing" t-if="offer['display_price']">
-                                    <strong><t t-out="offer['display_price']"/></strong>
-                                    <span t-if="offer['display_original_price'] and offer['display_original_price'] != offer['display_price']"><t t-out="offer['display_original_price']"/></span>
+                                    <strong><t t-out="offer['display_price']"/><span t-if="is_sar" class="fsm-sar-symbol" role="img" t-att-aria-label="'ريال سعودي' if language == 'ar' else 'SAR'"/></strong>
+                                    <span t-if="offer['display_original_price'] and offer['display_original_price'] != offer['display_price']"><t t-out="offer['display_original_price']"/><span t-if="is_sar" class="fsm-sar-symbol" role="img" t-att-aria-label="'ريال سعودي' if language == 'ar' else 'SAR'"/></span>
                                 </div>
                                 <a t-if="offer['product_keys']" t-att-href="offer['action_url']" class="fsm-offer-page-action">
                                     <t t-if="language == 'ar'">عرض المنتجات</t><t t-else="">View products</t>
@@ -181,6 +182,7 @@
         <html>
             <head>
                 <meta charset="utf-8"/>
+                <link rel="icon" t-att-href="favicon_url"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <title>Preview — <t t-out="menu.name"/></title>
                 <style>

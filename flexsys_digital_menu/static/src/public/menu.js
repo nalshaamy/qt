@@ -88,11 +88,32 @@
         return item;
     }
 
+    function priceNode(tag, className, amount, prefix = "") {
+        const item = node(tag, className);
+        if ((state.data?.currency?.code || "SAR") !== "SAR") {
+            item.textContent = prefix + formatPrice(amount);
+            return item;
+        }
+        const formatted = formatPrice(amount);
+        item.appendChild(document.createTextNode(prefix + formatted));
+        const symbol = node("span", "fsm-sar-symbol");
+        symbol.setAttribute("role", "img");
+        symbol.setAttribute("aria-label", state.language === "ar" ? "ريال سعودي" : "SAR");
+        item.appendChild(symbol);
+        return item;
+    }
+
     function formatPrice(amount) {
         const currency = state.data?.currency?.code || "SAR";
         const locale = state.language === "ar" ? "ar-SA" : "en-US";
         const decimals = Math.max(0, Math.min(4, Number(state.data?.currency?.decimal_places ?? 2)));
         const numeric = Number(amount || 0);
+        if (currency === "SAR") {
+            return new Intl.NumberFormat(locale, {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: decimals,
+            }).format(numeric);
+        }
         try {
             return new Intl.NumberFormat(locale, {
                 style: "currency",
@@ -267,7 +288,7 @@
         const content = node("div", "fsm-card-content");
         const top = node("div", "fsm-card-top");
         top.appendChild(node("h3", "fsm-card-name", product.name));
-        if (state.data.display?.prices !== false) top.appendChild(node("span", "fsm-price", `${product.price_from ? `${t("from")} ` : ""}${formatPrice(effectiveProductPrice(product))}`));
+        if (state.data.display?.prices !== false) top.appendChild(priceNode("span", "fsm-price", effectiveProductPrice(product), product.price_from ? `${t("from")} ` : ""));
         content.appendChild(top);
         if (product.description) {
             const descriptionPreview = node("div", "fsm-description-preview");
@@ -517,9 +538,9 @@
         if (offer.description) content.appendChild(node("p", "fsm-offer-description", offer.description));
         if (offer.price !== null && offer.price !== undefined && state.data.display?.prices !== false) {
             const pricing = node("div", "fsm-offer-pricing");
-            pricing.appendChild(node("strong", "fsm-offer-price", formatPrice(offer.price)));
+            pricing.appendChild(priceNode("strong", "fsm-offer-price", offer.price));
             if (offer.original_price !== null && offer.original_price !== undefined && Number(offer.original_price) > Number(offer.price)) {
-                pricing.appendChild(node("span", "fsm-offer-original-price", formatPrice(offer.original_price)));
+                pricing.appendChild(priceNode("span", "fsm-offer-original-price", offer.original_price));
             }
             content.appendChild(pricing);
         }
@@ -690,7 +711,7 @@
         const copy = node("div", "fsm-recommendation-copy");
         copy.appendChild(node("strong", "fsm-recommendation-name", product.name));
         if (state.data.display?.prices !== false) {
-            copy.appendChild(node("span", "fsm-recommendation-price", `${product.price_from ? `${t("from")} ` : ""}${formatPrice(effectiveProductPrice(product))}`));
+            copy.appendChild(priceNode("span", "fsm-recommendation-price", effectiveProductPrice(product), product.price_from ? `${t("from")} ` : ""));
         }
         card.appendChild(copy);
         card.appendChild(node("span", "fsm-recommendation-arrow", document.documentElement.dir === "rtl" ? "‹" : "›"));
@@ -711,7 +732,7 @@
         }
         const bodyContent = node("div", "fsm-sheet-body");
         bodyContent.appendChild(node("h2", "", product.name));
-        if (state.data.display?.prices !== false) bodyContent.appendChild(node("div", "fsm-sheet-price", `${product.price_from ? `${t("from")} ` : ""}${formatPrice(effectiveProductPrice(product))}`));
+        if (state.data.display?.prices !== false) bodyContent.appendChild(priceNode("div", "fsm-sheet-price", effectiveProductPrice(product), product.price_from ? `${t("from")} ` : ""));
 
         if (product.description) {
             const descriptionBox = node("section", "fsm-description-box");
@@ -739,7 +760,7 @@
             product.variants.forEach((variant) => {
                 const row = node("div", "fsm-variant");
                 row.appendChild(node("span", "", variant.name));
-                if (state.data.display?.prices !== false) row.appendChild(node("strong", "", formatPrice(effectiveVariantPrice(variant))));
+                if (state.data.display?.prices !== false) row.appendChild(priceNode("strong", "", effectiveVariantPrice(variant)));
                 list.appendChild(row);
             });
             bodyContent.appendChild(list);
