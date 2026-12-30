@@ -291,3 +291,95 @@ msgstr "فتح الرابط في تبويب جديد"
 #: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_analytics_event__event_type__banner_open
 msgid "Banner Open"
 msgstr "فتح البنر"
+
+#. module: flexsys_digital_menu
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_clear_analytics_form
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_flexsys_menu_analytics_list
+#: model:ir.actions.act_window,name:flexsys_digital_menu.action_clear_analytics
+msgid "Clear Analytics"
+msgstr "مسح الإحصائيات"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_clear_analytics__period__all
+msgid "All records"
+msgstr "جميع الإحصائيات"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_clear_analytics__period__30
+msgid "Older than 30 days"
+msgstr "أقدم من 30 يومًا"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_clear_analytics__period__60
+msgid "Older than 60 days"
+msgstr "أقدم من 60 يومًا"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_clear_analytics__period__90
+msgid "Older than 90 days"
+msgstr "أقدم من 90 يومًا"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields.selection,name:flexsys_digital_menu.selection__flexsys_menu_clear_analytics__period__custom
+msgid "Custom period"
+msgstr "فترة مخصصة"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields,field_description:flexsys_digital_menu.field_flexsys_menu_clear_analytics__menu_id
+msgid "Menu (optional)"
+msgstr "المنيو (اختياري)"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields,field_description:flexsys_digital_menu.field_flexsys_menu_clear_analytics__date_from
+msgid "Start date"
+msgstr "تاريخ البداية"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields,field_description:flexsys_digital_menu.field_flexsys_menu_clear_analytics__date_to
+msgid "End date"
+msgstr "تاريخ النهاية"
+
+#. module: flexsys_digital_menu
+#: model:ir.model.fields,field_description:flexsys_digital_menu.field_flexsys_menu_clear_analytics__confirmed
+msgid "I understand that deletion is permanent"
+msgstr "أقر بأن الحذف نهائي"
+
+#. module: flexsys_digital_menu
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_clear_analytics_form
+msgid "Deletion is permanent. Only analytics records in allowed companies are affected. Current list filters are not applied."
+msgstr "الحذف نهائي ويشمل إحصائيات الشركات المسموح بها فقط. لا تطبق فلاتر القائمة الحالية."
+
+#. module: flexsys_digital_menu
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_clear_analytics_form
+msgid "All menus in allowed companies"
+msgstr "جميع المنيوهات في الشركات المسموح بها"
+
+#. module: flexsys_digital_menu
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_clear_analytics_form
+msgid "Delete Analytics"
+msgstr "حذف الإحصائيات"
+
+#. module: flexsys_digital_menu
+#: model_terms:ir.ui.view,arch_db:flexsys_digital_menu.view_clear_analytics_form
+msgid "Permanently delete the analytics matching the selected options?"
+msgstr "هل تريد حذف الإحصائيات المطابقة للخيارات نهائيًا؟"
+
+#. module: flexsys_digital_menu
+#: code:addons/flexsys_digital_menu/wizard/clear_analytics.py:0
+msgid "Analytics cleared"
+msgstr "تم مسح الإحصائيات"
+
+#. module: flexsys_digital_menu
+#: code:addons/flexsys_digital_menu/wizard/clear_analytics.py:0
+msgid "Deleted records: %s"
+msgstr "عدد السجلات المحذوفة: %s"
+
+#. module: flexsys_digital_menu
+#: code:addons/flexsys_digital_menu/wizard/clear_analytics.py:0
+msgid "Please confirm permanent deletion."
+msgstr "يرجى تأكيد الحذف النهائي."
+
+#. module: flexsys_digital_menu
+#: code:addons/flexsys_digital_menu/wizard/clear_analytics.py:0
+msgid "Enter a valid start and end date."
+msgstr "أدخل تاريخ بداية ونهاية صحيحين."

@@ -1,7 +1,7 @@
 {
     "name": "FlexSys Digital Menu",
     "summary": "Smart white-label digital menu for Odoo POS",
-    "version": "19.0.1.0.23",
+    "version": "19.0.1.0.26",
     "category": "Point of Sale/Restaurant",
     "author": "FlexSys",
     "website": "https://flexsyssa.com",
@@ -17,6 +17,7 @@
         "views/menu_schedule_views.xml",
         "views/menu_offer_views.xml",
         "views/menu_banner_views.xml",
+        "wizard/clear_analytics_views.xml",
         "views/menu_analytics_views.xml",
         "views/pos_config_views.xml",
         "views/menu_category_views.xml",

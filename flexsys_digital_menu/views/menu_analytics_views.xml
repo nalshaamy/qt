@@ -28,6 +28,10 @@
         <field name="model">flexsys.menu.analytics.event</field>
         <field name="arch" type="xml">
             <list string="Digital Menu Analytics" create="0" edit="0" delete="0">
+                <header>
+                    <button name="%(action_clear_analytics)d" type="action" string="Clear Analytics"
+                            display="always" groups="flexsys_digital_menu.group_digital_menu_manager"/>
+                </header>
                 <field name="event_at"/>
                 <field name="menu_id"/>
                 <field name="event_type" widget="badge"/>

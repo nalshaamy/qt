@@ -63,6 +63,24 @@ class FlexSysDigitalMenuController(http.Controller):
         return request.make_response(raw, headers=headers)
 
     @staticmethod
+    def _favicon_url(menu):
+        for value in (menu.logo, menu.company_id.logo):
+            if not value:
+                continue
+            try:
+                with Image.open(io.BytesIO(base64.b64decode(value))) as source:
+                    image = source.convert("RGBA")
+                    image.thumbnail((64, 64), Image.Resampling.LANCZOS)
+                    canvas = Image.new("RGBA", (64, 64))
+                    canvas.paste(image, ((64 - image.width) // 2, (64 - image.height) // 2))
+                    output = io.BytesIO()
+                    canvas.save(output, format="PNG")
+                return "data:image/png;base64," + base64.b64encode(output.getvalue()).decode("ascii")
+            except (OSError, ValueError):
+                continue
+        return "/flexsys_digital_menu/static/src/public/favicon.svg"
+
+    @staticmethod
     def _format_public_amount(amount, currency):
         if amount is None:
             return ""
@@ -70,6 +88,8 @@ class FlexSysDigitalMenuController(http.Controller):
         number = f"{float(amount):,.{decimals}f}"
         if decimals:
             number = number.rstrip("0").rstrip(".")
+        if not currency or currency.name == "SAR":
+            return number
         symbol = (currency.symbol or currency.name) if currency else "SAR"
         if currency and currency.position == "before":
             return f"{symbol} {number}"
@@ -92,7 +112,9 @@ class FlexSysDigitalMenuController(http.Controller):
             offers.append(offer)
         return {
             "menu": menu,
+            "favicon_url": self._favicon_url(menu),
             "offers": offers,
+            "is_sar": not currency or currency.name == "SAR",
             "css_variables": menu.css_variables(),
             "seo_title": ("العروض" if language == "ar" else "Offers") + " — " + (menu.brand_name or menu.company_id.name or menu.name),
             "logo_url": f"/menu/{menu.slug}/logo" if menu.logo else "",
@@ -107,6 +129,7 @@ class FlexSysDigitalMenuController(http.Controller):
             return request.not_found()
         values = {
             "menu": menu,
+            "favicon_url": self._favicon_url(menu),
             "css_variables": menu.css_variables(),
             "seo_title": menu.seo_title or menu.brand_name or menu.company_id.name or menu.name,
             "data_url": f"/menu/{menu.slug}/data",
@@ -148,6 +171,7 @@ class FlexSysDigitalMenuController(http.Controller):
             return request.not_found()
         values = {
             "menu": menu,
+            "favicon_url": self._favicon_url(menu),
             "page": page,
             "css_variables": menu.css_variables(),
             "seo_title": page.seo_title or page.title or page.name or menu.brand_name or menu.company_id.name,
@@ -179,6 +203,7 @@ class FlexSysDigitalMenuController(http.Controller):
             return request.not_found()
         return request.render("flexsys_digital_menu.backend_preview_page", {
             "menu": menu,
+            "favicon_url": self._favicon_url(menu),
             "content_url": f"/digital-menu/preview-content/{menu.id}",
         })
 
@@ -189,6 +214,7 @@ class FlexSysDigitalMenuController(http.Controller):
             return request.not_found()
         return request.render("flexsys_digital_menu.public_menu_page", {
             "menu": menu,
+            "favicon_url": self._favicon_url(menu),
             "css_variables": menu.css_variables(),
             "seo_title": menu.seo_title or menu.brand_name or menu.company_id.name or menu.name,
             "data_url": f"/digital-menu/preview-data/{menu.id}",
